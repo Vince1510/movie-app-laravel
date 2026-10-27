@@ -1,0 +1,237 @@
+@layer components {
+    .page-content-container {
+        @apply mx-auto max-w-7xl px-8;
+    }
+
+    .page-vertical-padding {
+        @apply py-12;
+    }
+
+    .browse-body {
+        @apply bg-neutral-950 font-sans text-zinc-100 antialiased;
+    }
+
+    .browse-navigation {
+        @apply border-b border-zinc-800 bg-zinc-900 shadow-sm;
+    }
+
+    .browse-navigation-inner {
+        @apply mx-auto flex h-16 max-w-7xl items-center justify-between px-8;
+    }
+
+    .browse-navigation-group {
+        @apply flex items-center space-x-6;
+    }
+
+    .browse-navigation-actions {
+        @apply flex items-center space-x-4;
+    }
+
+    .browse-navigation-guest-links {
+        @apply flex items-center space-x-3;
+    }
+
+    .browse-navigation-link {
+        @apply text-sm font-medium text-zinc-400;
+    }
+
+    .browse-register-link {
+        @apply bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition duration-200 active:scale-95;
+    }
+
+    .browse-main {
+        @apply mx-auto max-w-7xl px-8 py-10;
+    }
+
+    .browse-intro {
+        @apply mb-8;
+    }
+
+    .browse-title {
+        @apply mb-5 text-3xl font-bold tracking-tight text-white;
+    }
+
+    .browse-search {
+        @apply mb-5 flex max-w-xl gap-2;
+    }
+
+    .browse-search-input {
+        @apply min-w-0 flex-1 border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:ring-indigo-500;
+    }
+
+    .browse-search-button {
+        @apply bg-indigo-600 px-4 py-2 text-sm font-medium text-white;
+    }
+
+    .browse-genres {
+        @apply flex flex-wrap gap-2;
+    }
+
+    .browse-genre {
+        @apply px-4 py-2 text-xs font-medium transition duration-200;
+    }
+
+    .browse-genre--active {
+        @apply bg-white/10 text-white ring-1 ring-white/15;
+    }
+
+    .browse-genre--inactive {
+        @apply bg-zinc-800/80 text-zinc-400;
+    }
+
+    .browse-section-title {
+        @apply mb-6 text-xl font-semibold tracking-tight text-white;
+    }
+
+    .movie-grid {
+        @apply grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-5;
+    }
+
+    .movie-card {
+        @apply flex flex-col justify-between overflow-hidden border border-zinc-800/80 bg-zinc-900/70 shadow-lg shadow-black/10;
+    }
+
+    .movie-poster {
+        @apply aspect-[2/3] w-full object-cover;
+    }
+
+    .movie-poster-placeholder {
+        @apply flex aspect-[2/3] w-full items-center justify-center bg-zinc-800 text-xs text-zinc-500;
+    }
+
+    .movie-card-details {
+        @apply p-4;
+    }
+
+    .movie-card-title {
+        @apply truncate text-sm font-semibold text-white;
+    }
+
+    .movie-card-actions {
+        @apply flex justify-end p-3 pt-0;
+    }
+
+    .movie-favorite {
+        @apply cursor-pointer text-xl leading-none text-rose-400 transition duration-200 active:scale-95;
+    }
+
+    .movie-favorite--large {
+        @apply text-3xl;
+    }
+
+    .movie-favorite-link {
+        @apply inline-block text-xl leading-none text-zinc-500;
+    }
+
+    .movie-favorite-link--large {
+        @apply text-3xl;
+    }
+
+    .inline-form {
+        @apply inline;
+    }
+
+    .browse-empty {
+        @apply col-span-full py-16 text-center text-zinc-500;
+    }
+
+    .library-title {
+        @apply mb-8 text-3xl font-bold tracking-tight text-white;
+    }
+
+    .library-empty {
+        @apply border border-zinc-800 bg-zinc-900/70 p-8 text-center text-zinc-400 shadow-xl;
+    }
+
+    .library-card {
+        @apply flex flex-col justify-between overflow-hidden border border-zinc-800 bg-zinc-900/70 shadow-lg shadow-black/10;
+    }
+
+    .library-poster-placeholder {
+        @apply flex aspect-[2/3] w-full items-center justify-center bg-zinc-800 text-sm text-zinc-500;
+    }
+
+    .library-card-title {
+        @apply truncate text-sm font-semibold text-white;
+    }
+
+    .library-actions {
+        @apply p-4 pt-0;
+    }
+
+    .library-remove-button {
+        @apply w-full bg-zinc-800 px-3 py-2.5 text-xs font-medium text-zinc-300;
+    }
+
+    .movie-back-link {
+        @apply mb-6 inline-flex items-center text-sm font-medium text-zinc-400;
+    }
+
+    .movie-detail-card {
+        @apply overflow-hidden border border-zinc-800 bg-zinc-900/70 shadow-xl shadow-black/20;
+    }
+
+    .movie-detail-layout {
+        @apply flex flex-row gap-8 p-8;
+    }
+
+    .movie-detail-poster-column {
+        @apply w-1/3 flex-shrink-0;
+    }
+
+    .movie-detail-poster {
+        @apply h-auto w-full object-cover shadow-lg;
+    }
+
+    .movie-detail-poster-placeholder {
+        @apply flex h-96 items-center justify-center bg-zinc-800 text-zinc-500;
+    }
+
+    .movie-detail-content {
+        @apply flex w-2/3 flex-col justify-between;
+    }
+
+    .movie-detail-heading {
+        @apply flex items-center justify-between;
+    }
+
+    .movie-detail-title {
+        @apply mb-2 text-3xl font-bold tracking-tight text-white;
+    }
+
+    .movie-detail-meta {
+        @apply mb-6 flex items-center gap-4 text-sm text-zinc-400;
+    }
+
+    .movie-genre-badge {
+        @apply bg-white/10 px-3 py-1 text-xs font-medium text-zinc-200 ring-1 ring-white/10;
+    }
+
+    .movie-detail-section-title {
+        @apply mb-2 text-lg font-semibold text-white;
+    }
+
+    .movie-overview {
+        @apply leading-relaxed text-zinc-400;
+    }
+
+    .trailer-section {
+        @apply mt-8;
+    }
+
+    .trailer-title {
+        @apply mb-3 text-lg font-semibold text-white;
+    }
+
+    .trailer-frame {
+        @apply aspect-video;
+    }
+
+    .trailer-embed {
+        @apply h-full w-full;
+    }
+
+    .trailer-empty {
+        @apply text-zinc-400;
+    }
+}

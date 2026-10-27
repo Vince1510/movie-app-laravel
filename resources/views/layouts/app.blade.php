@@ -1,31 +1,32 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="nl">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- CSRF TOken voor HTMX -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <title>MovieApp</title>
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- HTMX CDN -->
-    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.11"></script>
 </head>
 
-<body class="bg-neutral-950 font-sans antialiased text-zinc-100">
-    <div class="min-h-screen bg-neutral-950">
+<body class="app-body">
+    <noscript>
+        <p role="alert">JavaScript is vereist voor interactieve acties op deze pagina. Schakel JavaScript in en laad de
+            pagina opnieuw.</p>
+    </noscript>
+
+    <div class="app-shell">
         @include('layouts.navigation')
 
         @isset($header)
-            <header class="bg-zinc-900/80 shadow-sm border-b border-zinc-800">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <header class="app-header">
+                <div class="app-header-inner">
                     {{ $header }}
                 </div>
             </header>

@@ -3,9 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-
-// hier komt $movies vandaan
 class Movie extends Model
 {
     protected $fillable = [
@@ -14,12 +13,17 @@ class Movie extends Model
         'overview',
         'poster_path',
         'genre',
-        'release_date',
+        'is_active',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
 
-    // 1 fim kan dus door meerdere gebruikers worden opgeslagen als favoriet
-    public function favoritedBy()
+    public function favoritedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'movie_user');
     }

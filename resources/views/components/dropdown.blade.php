@@ -1,34 +1,28 @@
-@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-zinc-800/90 backdrop-blur-md border border-zinc-700/50 rounded-xl shadow-2xl'])
+@props(['align' => 'right', 'width' => '48', 'contentClasses' => ''])
 
-@php
-$alignmentClasses = match ($align) {
-    'left' => 'ltr:origin-top-left rtl:origin-top-right start-0',
-    'top' => 'origin-top',
-    default => 'ltr:origin-top-right rtl:origin-top-left end-0',
-};
-
-$width = match ($width) {
-    '48' => 'w-48',
-    default => $width,
-};
-@endphp
-
-<div class="relative" x-data="{ open: false }" @click.outside="open = false" @close.stop="open = false">
+<div class="dropdown-root" x-data="{ open: false }" @click.outside="open = false" @close.stop="open = false">
     <div @click="open = ! open">
         {{ $trigger }}
     </div>
 
     <div x-show="open"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 scale-95"
-            x-transition:enter-end="opacity-100 scale-100"
-            x-transition:leave="transition ease-in duration-75"
-            x-transition:leave-start="opacity-100 scale-100"
-            x-transition:leave-end="opacity-0 scale-95"
-            class="absolute z-50 mt-2 {{ $width }} rounded-xl shadow-2xl shadow-black/40 {{ $alignmentClasses }}"
-            style="display: none;"
+            x-transition:enter="dropdown-enter"
+            x-transition:enter-start="dropdown-enter-start"
+            x-transition:enter-end="dropdown-enter-end"
+            x-transition:leave="dropdown-leave"
+            x-transition:leave-start="dropdown-leave-start"
+            x-transition:leave-end="dropdown-leave-end"
+            x-cloak
+            @class([
+                'dropdown-menu',
+                'dropdown-menu--align-left' => $align === 'left',
+                'dropdown-menu--align-top' => $align === 'top',
+                'dropdown-menu--align-right' => ! in_array($align, ['left', 'top'], true),
+                'dropdown-menu--width-standard' => $width === '48',
+                $width => $width !== '48',
+            ])
             @click="open = false">
-        <div class="rounded-xl {{ $contentClasses }}">
+        <div class="dropdown-content {{ $contentClasses }}">
             {{ $content }}
         </div>
     </div>

@@ -1,0 +1,113 @@
+@layer components {
+    .auth-copy {
+        @apply mb-4 text-sm text-gray-600;
+    }
+
+    .auth-copy-success {
+        @apply mb-4 text-sm font-medium text-green-600;
+    }
+
+    .auth-status-spacing {
+        @apply mb-4;
+    }
+
+    .auth-field-spacing {
+        @apply mt-4;
+    }
+
+    .auth-checkbox-row {
+        @apply mt-4 block;
+    }
+
+    .auth-checkbox-label {
+        @apply inline-flex items-center;
+    }
+
+    .auth-checkbox {
+        @apply border-zinc-700 bg-zinc-800 text-indigo-500 shadow-sm focus:ring-indigo-500 focus:ring-offset-zinc-900;
+    }
+
+    .auth-checkbox-copy {
+        @apply ms-2 text-sm text-zinc-400;
+    }
+
+    .auth-actions {
+        @apply mt-4 flex items-center justify-end;
+    }
+
+    .auth-verify-actions {
+        @apply mt-4 flex items-center justify-between;
+    }
+
+    .auth-logout-button {
+        @apply underline text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+    }
+
+    .profile-page {
+        @apply py-12;
+    }
+
+    .profile-content {
+        @apply mx-auto max-w-7xl space-y-6 px-8;
+    }
+
+    .profile-panel {
+        @apply border border-zinc-800 bg-zinc-900/70 p-8 shadow-xl shadow-black/10;
+    }
+
+    .profile-panel-content {
+        @apply max-w-xl;
+    }
+
+    .profile-form {
+        @apply mt-6 space-y-6;
+    }
+
+    .profile-section-title {
+        @apply text-lg font-semibold text-white;
+    }
+
+    .profile-description {
+        @apply mt-1 text-sm text-zinc-400;
+    }
+
+    .profile-unverified-copy {
+        @apply mt-2 text-sm text-zinc-300;
+    }
+
+    .profile-verify-link {
+        @apply underline text-sm text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500;
+    }
+
+    .profile-success {
+        @apply mt-2 text-sm font-medium text-emerald-400;
+    }
+
+    .profile-actions {
+        @apply flex items-center gap-4;
+    }
+
+    .profile-saved {
+        @apply text-sm text-zinc-400;
+    }
+
+    .delete-account-section {
+        @apply space-y-6;
+    }
+
+    .delete-account-form {
+        @apply p-6;
+    }
+
+    .delete-account-actions {
+        @apply mt-6 flex justify-end;
+    }
+
+    .delete-account-password-wrap {
+        @apply mt-6;
+    }
+
+    .delete-account-password-input {
+        @apply mt-1 block w-3/4;
+    }
+}

@@ -1,3 +1,15 @@
+@import './components.css';
+@import './layouts.css';
+@import './pages/movies.css';
+@import './pages/admin.css';
+@import './pages/account.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        @apply hidden;
+    }
+}

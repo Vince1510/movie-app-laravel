@@ -1,10 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\MovieController;
+use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ProfileController;
-use App\Models\Movie;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,34 +13,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Homepagina: toont alle films, optioneel gefilterd op genre via ?genre=...
-Route::get('/', function (Request $request) {
-    $selectedGenre = $request->query('genre');
-
-    // Sorteer op de nieuwste films
-    $query = Movie::latest();
-
-    // Als er een genre is gekozen, filter de database-uitslag
-    if ($selectedGenre) {
-        $query->where('genre', 'LIKE', '%' . $selectedGenre . '%');
-    }
-
-    $movies = $query->get();
-
-    // Haal alle unieke genres op uit de database voor het filter-menu
-    $genres = Movie::whereNotNull('genre')
-        ->pluck('genre')
-        ->flatMap(fn($item) => explode(', ', $item))
-        ->unique()
-        ->sort()
-        ->values();
-
-    return view('index', compact('movies', 'genres', 'selectedGenre'));
-})->name('home');
+Route::get('/', [BrowseController::class, 'index'])->name('home');
 
 // Detailpagina van één specifieke film (publiek inziebaar)
-Route::get('/movies/{movie}', function (Movie $movie) {
-    return view('movies.show', compact('movie'));
-})->name('movies.show');
+Route::get('/movies/{movie}', [FavoriteController::class, 'show'])->name('movies.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -82,6 +57,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Bewerken en bijwerken van bestaande films
     Route::get('/movies/{movie}/edit', [MovieController::class, 'edit'])->name('movies.edit');
     Route::put('/movies/{movie}', [MovieController::class, 'update'])->name('movies.update');
+    Route::post('/movies/{movie}/status', [MovieController::class, 'toggleStatus'])->name('movies.toggle-status');
 
     // Verwijderen van een film uit de database
     Route::delete('/movies/{movie}', [MovieController::class, 'destroy'])->name('movies.destroy');

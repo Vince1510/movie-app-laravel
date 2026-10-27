@@ -3,16 +3,19 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\SearchTmdbRequest;
+use App\Http\Requests\StoreMovieRequest;
 use App\Models\Movie;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
+use App\Services\TmdbService;
+use Illuminate\Contracts\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class MovieController extends Controller
 {
     /**
      * Toont het overzicht van alle opgeslagen films op het admin dashboard.
      */
-    public function index()
+    public function index(): View
     {
         return view('admin.index', [
             'movies' => Movie::latest()->get(),
@@ -22,7 +25,7 @@ class MovieController extends Controller
     /**
      * Geeft de HTMX partial terug voor de 'Nieuwe Film' modal overlay.
      */
-    public function create()
+    public function create(): View
     {
         return view('admin.partials.create-modal');
     }
@@ -30,80 +33,89 @@ class MovieController extends Controller
     /**
      * Zoekt live naar films via de TMDB API op basis van de ingevoerde zoekterm.
      */
-    public function searchTmdb(Request $request)
+    public function searchTmdb(SearchTmdbRequest $request, TmdbService $tmdbService): View
     {
-        $query = trim($request->input('search', ''));
+        $query = $request->validated('search') ?? '';
+        $movie = Movie::find($request->validated('movie_id'));
 
-        // Geef lege resultaten terug als de zoekopdracht te kort is (< 2 tekens)
-        if (strlen($query) < 2) {
-            return view('admin.partials.tmdb-results', ['results' => []]);
+        if (mb_strlen($query) < 2) {
+            return view('admin.partials.tmdb-results', ['results' => [], 'movie' => $movie]);
         }
 
-        // Haal de films op via de TMDB helper functie
-        $results = $this->fetchFromTmdb($query);
+        $results = $tmdbService->search($query);
 
-        return view('admin.partials.tmdb-results', compact('results'));
+        return view('admin.partials.tmdb-results', compact('results', 'movie'));
     }
 
     /**
      * Slaat een gekozen TMDB film op in de lokale database (of ververst deze).
      */
-    public function store(Request $request)
+    public function store(StoreMovieRequest $request, TmdbService $tmdbService): View|Response
     {
-        // Zet een lege datumstring ("") om naar NULL vóór de validatie
-        if (blank($request->input('release_date'))) {
-            $request->merge(['release_date' => null]);
-        }
+        $attributes = $this->movieAttributes($request, $tmdbService);
+        $movie = Movie::updateOrCreate(['tmdb_id' => $attributes['tmdb_id']], $attributes);
 
-        // Valideer de inkomende gegevens vanuit het formulier
-        $validated = $request->validate([
-            'tmdb_id' => 'required|string',
-            'title' => 'required|string|max:255',
-            'overview' => 'nullable|string',
-            'poster_path' => 'nullable|string',
-            'genre' => 'nullable|string',
-            'release_date' => 'nullable|date',
-        ]);
+        return $this->respondWithRow($movie);
+    }
 
-        // Sla de film op of update de bestaande film op basis van het tmdb_id
-        $movie = Movie::updateOrCreate(['tmdb_id' => $validated['tmdb_id']], $validated);
+    /**
+     * Geeft de HTMX partial terug voor de 'Film Bewerken' modal overlay.
+     */
+    public function edit(Movie $movie): View
+    {
+        return view('admin.partials.edit-modal', compact('movie'));
+    }
 
-        // Bij een HTMX verzoek sturen we alleen de nieuwe tabelrij partial terug, anders een gewone redirect
-        return $request->header('HX-Request')
-            ? view('admin.partials.movie-row', compact('movie'))
-            : redirect()->route('admin.movies.index');
+    /**
+     * Zoekt op basis van de ingevoerde gegevens de gekozen film op via TMDB
+     * en werkt de film in de database bij met alle nieuwe TMDB-gegevens inclusief genre.
+     */
+    public function update(
+        StoreMovieRequest $request,
+        Movie $movie,
+        TmdbService $tmdbService,
+    ): View|Response {
+        $movie->update($this->movieAttributes($request, $tmdbService));
+
+        return $this->respondWithRow($movie);
+    }
+
+    public function toggleStatus(Movie $movie): View|Response
+    {
+        $movie->is_active = ! $movie->is_active;
+        $movie->save();
+
+        return $this->respondWithRow($movie);
     }
 
     /**
      * Verwijdert een film uit de database.
      */
-    public function destroy(Request $request, Movie $movie)
+    public function destroy(Movie $movie): Response
     {
         $movie->delete();
 
-        // Bij een HTMX verzoek sturen we een lege respons zodat HTMX de tabelrij verwijdert
-        return $request->header('HX-Request')
+        return $this->respondWithRow();
+    }
+
+    private function respondWithRow(?Movie $movie = null): View|Response
+    {
+        return $movie === null
             ? response('')
-            : redirect()->route('admin.movies.index');
+            : view('admin.partials.movie-row', compact('movie'));
     }
 
     /**
-     * Hulpfunctie: voert de daadwerkelijke HTTP GET request uit naar de TMDB API.
+     * @return array<string, mixed>
      */
-    private function fetchFromTmdb(string $query): array
+    private function movieAttributes(StoreMovieRequest $request, TmdbService $tmdbService): array
     {
-        $response = Http::get(config('services.tmdb.url', 'https://api.themoviedb.org/3') . '/search/movie', [
-            'api_key' => config('services.tmdb.key'),
-            'query' => $query,
-            'language' => 'nl-NL',
-        ]);
+        $attributes = $request->validated();
 
-        // Log eventuele API-fouten en geef een lege lijst terug
-        if ($response->failed()) {
-            logger()->error('TMDB API Error: ' . $response->body());
-            return [];
+        if (blank($attributes['genre'] ?? null)) {
+            $attributes['genre'] = $tmdbService->genre($attributes['tmdb_id']);
         }
 
-        return $response->json('results', []);
+        return $attributes;
     }
 }
