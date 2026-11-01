@@ -7,6 +7,7 @@
     <x-auth-session-status class="auth-status-spacing" :status="session('status')" />
 
     <form method="POST" action="{{ route('password.email') }}">
+        @csrf
 
         <!-- Email Address -->
         <div>

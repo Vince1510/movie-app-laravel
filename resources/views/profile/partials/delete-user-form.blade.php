@@ -14,6 +14,7 @@
 
     <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
         <form method="post" action="{{ route('profile.destroy') }}" class="delete-account-form">
+            @csrf
             @method('delete')
 
             <h2 class="profile-section-title">

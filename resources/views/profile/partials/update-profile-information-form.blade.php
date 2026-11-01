@@ -10,9 +10,11 @@
     </header>
 
     <form id="send-verification" method="post" action="{{ route('verification.send') }}">
+        @csrf
     </form>
 
     <form method="post" action="{{ route('profile.update') }}" class="profile-form">
+        @csrf
         @method('patch')
 
         <div>

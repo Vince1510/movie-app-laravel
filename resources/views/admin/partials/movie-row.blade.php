@@ -14,9 +14,6 @@
     {{-- Titel & Genre --}}
     <td class="admin-movie-title">
         <span class="block font-medium text-white truncate max-w-md">{{ $movie->title }}</span>
-        @if($movie->genre)
-            <span class="block text-xs text-zinc-400 mt-0.5">{{ $movie->genre }}</span>
-        @endif
     </td>
 
     {{-- Acties --}}

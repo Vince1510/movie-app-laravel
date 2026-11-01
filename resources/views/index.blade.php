@@ -69,6 +69,8 @@
 
                     {{-- Zoeken & Filteren: HTMX debounce (250ms) gecombineerd met gekozen genre via hx-include --}}
                     <form action="{{ route('home') }}" method="GET" class="browse-search" onsubmit="return false;">
+                        @csrf
+
                         @if($selectedGenre)
                             <input type="hidden" name="genre" value="{{ $selectedGenre }}">
                         @endif

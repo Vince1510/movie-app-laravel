@@ -4,7 +4,6 @@
         <div class="admin-toolbar">
             <div>
                 <h1 class="admin-title">Film Beheer</h1>
-                <p class="admin-subtitle">Beheer alle films, wijzig de zichtbaarheid of voeg nieuwe titels toe</p>
             </div>
 
             <!-- Knop die de Create Overlay inlaadt via HTMX -->

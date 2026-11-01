@@ -10,6 +10,7 @@
     </header>
 
     <form method="post" action="{{ route('password.update') }}" class="profile-form">
+        @csrf
         @method('put')
 
         <div>
