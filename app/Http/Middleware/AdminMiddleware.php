@@ -1,6 +1,4 @@
 <?php
-// <!-- apart bestand puur voor het contoleren of je een admin bent  -->
-
 
 namespace App\Http\Middleware;
 
@@ -13,10 +11,9 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        //Controleer of de gebruiker ingelogd is EN of hij admin is
+        // OWASP Broken Access Control: blokkeert niet-admins server-side met HTTP 403
         if (!Auth::check() || !Auth::user()->is_admin) {
-            // Als dat niet zo is, geef een 403 Forbidden foutmelding of stuur terug
-            abort(403, 'Toegang geweigerd: Je hebt admin-rechten nodig.');
+            abort(403);
         }
 
         return $next($request);

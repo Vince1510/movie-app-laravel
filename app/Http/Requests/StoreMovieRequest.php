@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+// OWASP Input Validatie: server-side validatie van verplichte velden en typen; onafhankelijk van frontend JavaScript
 class StoreMovieRequest extends FormRequest
 {
     public function authorize(): bool
@@ -13,8 +14,6 @@ class StoreMovieRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array

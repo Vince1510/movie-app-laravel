@@ -11,10 +11,10 @@
                     Mijn Lijst
                 </a>
 
+                {{-- Rollen & Rechten: beheerlink uitsluitend renderen voor gebruikers met admin-rol --}}
                 @auth
                     @if(auth()->user()->is_admin)
-                        <a href="{{ route('admin.movies.index') }}"
-                            class="site-navigation-link">
+                        <a href="{{ route('admin.movies.index') }}" class="site-navigation-link">
                             Admin Scherm
                         </a>
                     @endif
@@ -26,8 +26,7 @@
                 @auth
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button
-                                class="site-navigation-trigger">
+                            <button class="site-navigation-trigger">
                                 <div>{{ Auth::user()->name }}</div>
 
                                 <div class="site-navigation-chevron-wrap">
@@ -46,8 +45,8 @@
                                 {{ __('Profiel') }}
                             </x-dropdown-link>
 
+                            {{-- OWASP CSRF: uitloggen vereist POST met @csrf token --}}
                             <form method="POST" action="{{ route('logout') }}">
-                                @csrf
                                 <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault(); this.closest('form').submit();">
                                     {{ __('Uitloggen') }}

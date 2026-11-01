@@ -11,7 +11,7 @@
         <div class="admin-modal-search-wrap">
             <input type="text" name="search" value="{{ $movie->title }}" placeholder="Zoek een nieuwe filmtitel..."
                 hx-get="{{ route('admin.tmdb.search') }}" hx-vals='{"movie_id": "{{ $movie->id }}"}'
-                hx-trigger="keyup changed delay:300ms, search, load" hx-target="#tmdb-results"
+                hx-trigger="input changed delay:300ms, search, load" hx-target="#tmdb-results"
                 class="admin-modal-search"
                 autofocus>
         </div>

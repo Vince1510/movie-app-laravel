@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Movie extends Model
 {
+    // Status Toggle: nieuwe titels zijn standaard inactief tot beheerder deze activeert
+    protected $attributes = [
+        'is_active' => false,
+    ];
+
+    // OWASP Mass Assignment: uitsluitend veilige attributen toelaten voor mutaties via Eloquent
     protected $fillable = [
         'tmdb_id',
         'title',

@@ -48,7 +48,6 @@
                                         <div class="trailer-frame">
                                             <iframe class="trailer-embed"
                                                 src="https://www.youtube-nocookie.com/embed/{{ $trailerKey }}"
-                                                title="Trailer van {{ $movie->title }}"
                                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                                             </iframe>

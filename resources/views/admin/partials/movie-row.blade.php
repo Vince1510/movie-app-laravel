@@ -1,38 +1,50 @@
 <tr id="movie-{{ $movie->id }}" class="admin-movie-row">
+    {{-- Poster --}}
     <td class="admin-cell">
         @if($movie->poster_path)
-            <img src="https://image.tmdb.org/t/p/w92{{ $movie->poster_path }}" class="admin-poster">
+            <img src="https://image.tmdb.org/t/p/w92{{ $movie->poster_path }}" alt="{{ $movie->title }}"
+                class="admin-poster">
         @else
-            <div class="admin-poster-placeholder">N/A</div>
+            <div class="admin-poster-placeholder">
+                <span class="text-zinc-500 text-lg">🎬</span>
+            </div>
         @endif
     </td>
-    <td class="admin-movie-title">{{ $movie->title }}</td>
-    <td class="admin-row-actions">
-        <form class="inline-form">
-            @csrf
-            <button type="button" hx-post="{{ route('admin.movies.toggle-status', $movie) }}" hx-include="closest form"
-                hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
-                @class([
-                    'admin-action',
-                    'admin-action--status',
-                    'admin-action--status-active' => $movie->is_active,
-                    'admin-action--status-inactive' => !$movie->is_active,
-                ])>
-                {{ $movie->is_active ? 'Actief' : 'Inactief' }}
+
+    {{-- Titel & Genre --}}
+    <td class="admin-movie-title">
+        <span class="block font-medium text-white truncate max-w-md">{{ $movie->title }}</span>
+        @if($movie->genre)
+            <span class="block text-xs text-zinc-400 mt-0.5">{{ $movie->genre }}</span>
+        @endif
+    </td>
+
+    {{-- Acties --}}
+    <td class="admin-cell text-right whitespace-nowrap">
+        <div class="inline-flex items-center gap-2">
+
+            {{-- Status Toggle --}}
+            <button type="button" hx-post="{{ route('admin.movies.toggle-status', $movie) }}"
+                hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML" title="Status wijzigen"
+                class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                {{ $movie->is_active ? '✅' : '❌' }}
             </button>
-        </form>
 
-        <!-- Bewerken Knop (Laadt de modal in via HTMX) -->
-        <button type="button" hx-get="{{ route('admin.movies.edit', $movie) }}" hx-target="#modal-container"
-            hx-swap="innerHTML" class="admin-action admin-action--edit">
-            Bewerken
-        </button>
+            {{-- Bewerken --}}
+            <button type="button" hx-get="{{ route('admin.movies.edit', $movie) }}" hx-target="#modal-container"
+                hx-swap="innerHTML" title="Bewerken"
+                class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                ✏️
+            </button>
 
-        <!-- Verwijderen Knop -->
-        <button type="button" hx-delete="{{ route('admin.movies.destroy', $movie) }}"
-            hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
-            hx-confirm="Weet je zeker dat je deze film wilt verwijderen?" class="admin-action admin-action--delete">
-            Verwijderen
-        </button>
+            {{-- Verwijderen --}}
+            <button type="button" hx-delete="{{ route('admin.movies.destroy', $movie) }}"
+                hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
+                hx-confirm="Weet je zeker dat je '{{ $movie->title }}' wilt verwijderen?" title="Verwijderen"
+                class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                🗑️
+            </button>
+
+        </div>
     </td>
 </tr>

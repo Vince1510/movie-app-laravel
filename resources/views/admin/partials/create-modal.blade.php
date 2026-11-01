@@ -7,7 +7,8 @@
 
         <div class="admin-modal-search-wrap">
             <input type="text" name="search" placeholder="Typ een filmtitel (bijv. Interstellar)..."
-                hx-get="{{ route('admin.tmdb.search') }}" hx-trigger="keyup changed delay:300ms, search"
+                hx-get="{{ route('admin.tmdb.search') }}"
+                hx-trigger="input changed delay:300ms, search"
                 hx-target="#tmdb-results"
                 class="admin-modal-search"
                 autofocus>

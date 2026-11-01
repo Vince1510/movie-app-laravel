@@ -7,12 +7,12 @@
     <x-auth-session-status class="auth-status-spacing" :status="session('status')" />
 
     <form method="POST" action="{{ route('password.email') }}">
-        @csrf
 
         <!-- Email Address -->
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="form-input-block" type="email" name="email" :value="old('email')" required autofocus />
+            <x-text-input id="email" class="form-input-block" type="email" name="email" :value="old('email')" required
+                autofocus />
             <x-input-error :messages="$errors->get('email')" class="input-error-spacing" />
         </div>
 

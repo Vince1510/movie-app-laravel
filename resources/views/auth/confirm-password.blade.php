@@ -4,16 +4,13 @@
     </div>
 
     <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
 
         <!-- Password -->
         <div>
             <x-input-label for="password" :value="__('Password')" />
 
-            <x-text-input id="password" class="form-input-block"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <x-text-input id="password" class="form-input-block" type="password" name="password" required
+                autocomplete="current-password" />
 
             <x-input-error :messages="$errors->get('password')" class="input-error-spacing" />
         </div>

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <!-- CSRF TOken voor HTMX -->
+    {{-- OWASP CSRF Protection: CSRF-token meta tag --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>MovieApp</title>
@@ -15,7 +15,9 @@
     <script src="https://unpkg.com/htmx.org@2.0.11"></script>
 </head>
 
-<body class="app-body">
+{{-- OWASP CSRF Protection: koppelt Laravel CSRF-token automatisch aan alle uitgaande HTMX requests --}}
+
+<body class="app-body" hx-headers='{"X-CSRF-TOKEN": "{{ csrf_token() }}"}'>
     <noscript>
         <p role="alert">JavaScript is vereist voor interactieve acties op deze pagina. Schakel JavaScript in en laad de
             pagina opnieuw.</p>
@@ -36,15 +38,6 @@
             {{ $slot }}
         </main>
     </div>
-
-    <script>
-        document.body.addEventListener('htmx:configRequest', (evt) => {
-            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-            if (csrfToken) {
-                evt.detail.headers['X-CSRF-TOKEN'] = csrfToken;
-            }
-        });
-    </script>
 </body>
 
 </html>

@@ -52,15 +52,23 @@
     }
 
     .browse-search {
-        @apply mb-5 flex max-w-xl gap-2;
+        @apply mb-6 flex max-w-xl;
+    }
+
+    .browse-search-wrapper {
+        @apply relative flex w-full items-center;
+    }
+
+    .browse-search-icon {
+        @apply pointer-events-none absolute left-3.5 text-xl text-zinc-400;
     }
 
     .browse-search-input {
-        @apply min-w-0 flex-1 border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:ring-indigo-500;
+        @apply w-full rounded-xl border border-zinc-700/80 bg-zinc-900/90 py-3 pl-11 pr-4 text-sm text-white placeholder-zinc-500 shadow-lg shadow-black/20 backdrop-blur-md transition focus:border-indigo-500 focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40;
     }
 
     .browse-search-button {
-        @apply bg-indigo-600 px-4 py-2 text-sm font-medium text-white;
+        @apply hidden;
     }
 
     .browse-genres {

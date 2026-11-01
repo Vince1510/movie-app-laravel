@@ -27,13 +27,11 @@
                             <!-- Knop om te verwijderen uit favorieten -->
                             <div class="library-actions">
                                 <form>
-                                    @csrf
-                                    <button type="button"
-                                        hx-post="{{ route('movies.favorite', $movie) }}"
-                                        hx-include="closest form"
-                                        hx-target="#favorite-card-{{ $movie->id }}"
-                                        hx-swap="outerHTML"
-                                        class="library-remove-button">
+                                    {{-- HTMX POST: muteert koppeltabel via aparte action en verwijdert element asynchroon uit
+                                    DOM --}}
+                                    <button type="button" hx-post="{{ route('movies.favorite', $movie) }}"
+                                        hx-include="closest form" hx-target="#favorite-card-{{ $movie->id }}"
+                                        hx-swap="outerHTML" class="library-remove-button">
                                         Verwijderen
                                     </button>
                                 </form>

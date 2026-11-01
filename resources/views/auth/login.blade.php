@@ -3,12 +3,12 @@
     <x-auth-session-status class="auth-status-spacing" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}">
-        @csrf
 
         <!-- Email Address -->
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="form-input-block" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-text-input id="email" class="form-input-block" type="email" name="email" :value="old('email')" required
+                autofocus autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="input-error-spacing" />
         </div>
 
@@ -16,10 +16,8 @@
         <div class="auth-field-spacing">
             <x-input-label for="password" :value="__('Password')" />
 
-            <x-text-input id="password" class="form-input-block"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <x-text-input id="password" class="form-input-block" type="password" name="password" required
+                autocomplete="current-password" />
 
             <x-input-error :messages="$errors->get('password')" class="input-error-spacing" />
         </div>

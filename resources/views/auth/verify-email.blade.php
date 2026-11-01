@@ -11,7 +11,6 @@
 
     <div class="auth-verify-actions">
         <form method="POST" action="{{ route('verification.send') }}">
-            @csrf
 
             <div>
                 <x-primary-button>
@@ -21,7 +20,6 @@
         </form>
 
         <form method="POST" action="{{ route('logout') }}">
-            @csrf
 
             <button type="submit" class="auth-logout-button">
                 {{ __('Log Out') }}

@@ -12,9 +12,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MovieController extends Controller
 {
-    /**
-     * Toont het overzicht van alle opgeslagen films op het admin dashboard.
-     */
     public function index(): View
     {
         return view('admin.index', [
@@ -22,54 +19,35 @@ class MovieController extends Controller
         ]);
     }
 
-    /**
-     * Geeft de HTMX partial terug voor de 'Nieuwe Film' modal overlay.
-     */
     public function create(): View
     {
         return view('admin.partials.create-modal');
     }
 
-    /**
-     * Zoekt live naar films via de TMDB API op basis van de ingevoerde zoekterm.
-     */
     public function searchTmdb(SearchTmdbRequest $request, TmdbService $tmdbService): View
     {
-        $query = $request->validated('search') ?? '';
-        $movie = Movie::find($request->validated('movie_id'));
+        $query = $request->validated('search');
+        $movie = $request->filled('movie_id') ? Movie::find($request->validated('movie_id')) : null;
 
-        if (mb_strlen($query) < 2) {
-            return view('admin.partials.tmdb-results', ['results' => [], 'movie' => $movie]);
-        }
-
-        $results = $tmdbService->search($query);
+        $results = $query ? $tmdbService->search($query) : [];
 
         return view('admin.partials.tmdb-results', compact('results', 'movie'));
     }
 
-    /**
-     * Slaat een gekozen TMDB film op in de lokale database (of ververst deze).
-     */
     public function store(StoreMovieRequest $request, TmdbService $tmdbService): View|Response
     {
+        // OWASP Mass Assignment: uitsluitend $request->validated() data wordt doorgegeven aan Eloquent
         $attributes = $this->movieAttributes($request, $tmdbService);
         $movie = Movie::updateOrCreate(['tmdb_id' => $attributes['tmdb_id']], $attributes);
 
         return $this->respondWithRow($movie);
     }
 
-    /**
-     * Geeft de HTMX partial terug voor de 'Film Bewerken' modal overlay.
-     */
     public function edit(Movie $movie): View
     {
         return view('admin.partials.edit-modal', compact('movie'));
     }
 
-    /**
-     * Zoekt op basis van de ingevoerde gegevens de gekozen film op via TMDB
-     * en werkt de film in de database bij met alle nieuwe TMDB-gegevens inclusief genre.
-     */
     public function update(
         StoreMovieRequest $request,
         Movie $movie,
@@ -80,17 +58,15 @@ class MovieController extends Controller
         return $this->respondWithRow($movie);
     }
 
+    // Status Toggle: aparte POST action; muteert is_active server-side en returnt partial movie-row voor HTMX
     public function toggleStatus(Movie $movie): View|Response
     {
-        $movie->is_active = ! $movie->is_active;
+        $movie->is_active = !$movie->is_active;
         $movie->save();
 
         return $this->respondWithRow($movie);
     }
 
-    /**
-     * Verwijdert een film uit de database.
-     */
     public function destroy(Movie $movie): Response
     {
         $movie->delete();
@@ -105,9 +81,6 @@ class MovieController extends Controller
             : view('admin.partials.movie-row', compact('movie'));
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function movieAttributes(StoreMovieRequest $request, TmdbService $tmdbService): array
     {
         $attributes = $request->validated();

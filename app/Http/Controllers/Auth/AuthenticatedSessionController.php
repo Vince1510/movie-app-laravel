@@ -11,35 +11,27 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /**
-     * Display the login view.
-     */
     public function create(): View
     {
         return view('auth.login');
     }
 
-    /**
-     * Handle an incoming authentication request.
-     */
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
+        // OWASP Session Fixation: sessie regenereren bij privilege escalation/login
         $request->session()->regenerate();
 
         return redirect()->intended(route('profile.edit', absolute: false));
     }
 
-    /**
-     * Destroy an authenticated session.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
 
+        // OWASP Session Hijacking: sessie invalideren en CSRF-token regenereren bij uitloggen
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
         return redirect('/');
