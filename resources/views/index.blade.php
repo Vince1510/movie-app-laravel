@@ -10,7 +10,7 @@
     @endif
 
     {{-- HTMX Bibliotheek voor asynchrone updates --}}
-    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.11"></script>
 </head>
 
 <body class="browse-body">
@@ -103,6 +103,7 @@
                             hx-target="#browse-content"
                             hx-swap="outerHTML" 
                             hx-push-url="true" 
+                            hx-disabled-elt="this"
                             @class([
                                 'browse-genre',
                                 'browse-genre--active' => empty($selectedGenre),
@@ -118,6 +119,7 @@
                                 hx-target="#browse-content"
                                 hx-swap="outerHTML" 
                                 hx-push-url="true" 
+                                hx-disabled-elt="this"
                                 @class([
                                     'browse-genre',
                                     'browse-genre--active' => $selectedGenre === $genre,
@@ -164,7 +166,7 @@
                                         @auth
                                             @include('movies.partials.favorite-button', [
                                                 'movie' => $movie,
-                                                'isFavorited' => auth()->user()->favoriteMovies->contains($movie->id),
+                                                'isFavorited' => in_array($movie->id, $favoriteIds),
                                                 'size' => 'default',
                                             ])
                                         @else

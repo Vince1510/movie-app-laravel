@@ -5,7 +5,9 @@
     {{-- hx-swap="outerHTML": Vervangt het complete <form>-element door de nieuwe HTML uit de server-respons. --}}
 
         <button type="button" hx-post="{{ route('movies.favorite', $movie) }}"
-            hx-target="#favorite-button-{{ $movie->id }}" hx-swap="outerHTML" class="movie-favorite">
+            hx-target="#favorite-button-{{ $movie->id }}" hx-swap="outerHTML"
+            hx-disabled-elt="this"
+            class="movie-favorite disabled:cursor-wait disabled:opacity-50">
 
             {{-- Dynamische weergave van de status (Gevuld hartje bij favoriet, leeg hartje indien niet) --}}
             {{ $isFavorited ? '♥︎' : '♡︎' }}

@@ -21,14 +21,13 @@
     {{-- Actieknoppen --}}
     <td class="admin-actions-cell admin-cell text-right whitespace-nowrap">
         <div class="inline-flex items-center gap-2">
-
             {{-- hx-post: Stuurt een POST-request naar AdminMovieController@toggleStatus(). --}}
             {{-- Stuurt automatisch de X-CSRF-TOKEN mee vanuit de
 
             <body> tag. --}}
                 <button type="button" hx-post="{{ route('admin.movies.toggle-status', $movie) }}"
-                    hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
-                    class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                    hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML" hx-disabled-elt="this"
+                    class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors disabled:cursor-wait disabled:opacity-50">
                     {{ $movie->is_active ? '✅' : '❌' }}
                 </button>
 
@@ -36,8 +35,8 @@
                 {{-- hx-target: Plaatst de modal in de <div id="modal-container"> op de hoofdpagina. --}}
                     {{-- hx-swap="innerHTML": Laad de content in de container zonder pagina-reload --}}
                     <button type="button" hx-get="{{ route('admin.movies.edit', $movie) }}" hx-target="#modal-container"
-                        hx-swap="innerHTML" title="Bewerken"
-                        class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                    hx-swap="innerHTML" hx-disabled-elt="this" title="Bewerken"
+                        class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors disabled:cursor-wait disabled:opacity-50">
                         ✏️
                     </button>
 
@@ -47,9 +46,9 @@
                     {{-- hx-swap="outerHTML": De server retourneert een lege respons (200 OK), waarna --}}
                     {{-- HTMX de complete tr uit de DOM verwijdert. --}}
                     <button type="button" hx-delete="{{ route('admin.movies.destroy', $movie) }}"
-                        hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
+                        hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML" hx-disabled-elt="this"
                         hx-confirm="Weet je zeker dat je '{{ $movie->title }}' wilt verwijderen?" title="Verwijderen"
-                        class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                        class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors disabled:cursor-wait disabled:opacity-50">
                         🗑️
                     </button>
 

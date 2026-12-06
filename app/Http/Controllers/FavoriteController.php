@@ -12,7 +12,7 @@ class FavoriteController extends Controller
 {
     public function index(Request $request): View
     {
-        
+
         $movies = $request->user()
             ->favoriteMovies()
             ->where('is_active', true)
@@ -27,17 +27,17 @@ class FavoriteController extends Controller
         abort_unless($movie->is_active, 404);
 
         $user = auth()->user();
+        $favoriteIds = $user?->favoriteMovies()->pluck('movies.id')->all() ?? [];
 
-        
         $showTrailer = false;
         $trailerKey = null;
 
-        if ($user && $user->favoriteMovies()->count() >= 4) {
+        if (count($favoriteIds) >= 4) {
             $showTrailer = true;
             $trailerKey = $tmdbService->trailerKey($movie->tmdb_id);
         }
 
-        $isFavorited = $user ? $user->favoriteMovies()->whereKey($movie->id)->exists() : false;
+        $isFavorited = in_array($movie->id, $favoriteIds);
 
         return view('movies.show', compact('movie', 'showTrailer', 'trailerKey', 'isFavorited'));
     }
@@ -46,14 +46,13 @@ class FavoriteController extends Controller
     {
         abort_unless($movie->is_active, 404);
 
-        
         $result = $request->user()->favoriteMovies()->toggle($movie->id);
 
         if ($request->header('HX-Target') === "favorite-card-{$movie->id}") {
             return response('');
         }
 
-        $isFavorited = !empty($result['attached']);
+        $isFavorited = ! empty($result['attached']);
         $size = $request->input('size') === 'large' ? 'large' : 'default';
 
         return view('movies.partials.favorite-button', compact('movie', 'isFavorited', 'size'));

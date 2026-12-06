@@ -14,6 +14,10 @@ class BrowseController extends Controller
         $search = $filters['search'] ?? '';
         $selectedGenre = $filters['genre'] ?? null;
 
+        $user = $request->user();
+        $favoriteIds = $user === null
+            ? []
+            : $user->favoriteMovies()->pluck('movies.id')->all();
 
         $movies = Movie::query()
             ->where('is_active', true)
@@ -33,7 +37,7 @@ class BrowseController extends Controller
         $genres = Movie::where('is_active', true)
             ->whereNotNull('genre')
             ->pluck('genre')
-            ->flatMap(fn($genreString) => explode(', ', $genreString))
+            ->flatMap(fn ($genreString) => explode(', ', $genreString))
             ->unique()
             ->sort()
             ->values();
@@ -44,8 +48,7 @@ class BrowseController extends Controller
             : 'browse-content';  // Het blok inclusief zoekbalk & genre-knoppen
 
         // 2. Geef de view terug, maar 'knip' het fragment eruit als het een HTMX verzoek is
-        return view('index', compact('movies', 'genres', 'selectedGenre', 'search'))
+        return view('index', compact('movies', 'genres', 'selectedGenre', 'search', 'favoriteIds'))
             ->fragmentIf($request->hasHeader('HX-Request'), $fragment);
     }
 }
-

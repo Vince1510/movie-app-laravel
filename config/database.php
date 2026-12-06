@@ -5,11 +5,7 @@ use Pdo\Mysql;
 
 return [
 
-    
-
     'default' => env('DB_CONNECTION', 'sqlite'),
-
-    
 
     'connections' => [
 
@@ -78,6 +74,9 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'options' => extension_loaded('pdo_pgsql') ? array_filter([
+                PDO::ATTR_PERSISTENT => env('DB_PERSISTENT', true),
+            ]) : [],
         ],
 
         'sqlsrv' => [
@@ -91,20 +90,15 @@ return [
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
-            
-            
+
         ],
 
     ],
-
-    
 
     'migrations' => [
         'table' => 'migrations',
         'update_date_on_publish' => true,
     ],
-
-    
 
     'redis' => [
 

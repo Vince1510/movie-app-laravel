@@ -13,7 +13,8 @@
                 paginaload. --}}
                 {{-- OWASP A01: De route 'admin.movies.create' is server-side beveiligd met admin-middleware. --}}
                 <button type="button" hx-get="{{ route('admin.movies.create') }}" hx-target="#modal-container"
-                    hx-swap="innerHTML" class="admin-primary-add-button">
+                    hx-swap="innerHTML" hx-disabled-elt="this"
+                    class="admin-primary-add-button disabled:cursor-wait disabled:opacity-50">
                     <span>Film Toevoegen</span>
                 </button>
             </div>

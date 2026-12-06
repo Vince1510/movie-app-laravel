@@ -30,7 +30,8 @@
                     hx-include="closest .tmdb-result-actions" hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML" {{--
                     hx-on::after-request: Sluit de modal automatisch bij een succesvolle respons. --}}
                     hx-on::after-request="if (event.detail.successful) document.getElementById('modal-container').innerHTML = ''"
-                    class="tmdb-result-button tmdb-result-button--edit">
+                    hx-disabled-elt="this"
+                    class="tmdb-result-button tmdb-result-button--edit disabled:cursor-wait disabled:opacity-50">
                     Aanpassen
                 </button>
             @else
@@ -41,7 +42,8 @@
                 <button type="button" hx-post="{{ route('admin.movies.store') }}" hx-include="closest .tmdb-result-actions"
                     hx-target="#movies-list" hx-swap="afterbegin"
                     hx-on::after-request="if (event.detail.successful) document.getElementById('modal-container').innerHTML = ''"
-                    class="tmdb-result-button tmdb-result-button--add">
+                    hx-disabled-elt="this"
+                    class="tmdb-result-button tmdb-result-button--add disabled:cursor-wait disabled:opacity-50">
                     + Toevoegen
                 </button>
             @endif
