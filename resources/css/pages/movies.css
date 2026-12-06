@@ -95,28 +95,66 @@
         @apply grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-5;
     }
 
+    .movie-list {
+        @apply flex flex-col gap-3;
+    }
+
     .movie-card {
         @apply flex flex-col justify-between overflow-hidden border border-zinc-800/80 bg-zinc-900/70 shadow-lg shadow-black/10;
+    }
+
+    .movie-list-card {
+        @apply flex-row items-center gap-4 p-3;
+    }
+
+    .movie-list-card > div:first-child {
+        @apply flex min-w-0 flex-1 items-center gap-4;
+    }
+
+    .movie-list-card > div:first-child > a {
+        @apply flex-shrink-0;
     }
 
     .movie-poster {
         @apply aspect-[2/3] w-full object-cover;
     }
 
+    .movie-list-card .movie-poster {
+        @apply aspect-auto h-24 w-16;
+    }
+
     .movie-poster-placeholder {
         @apply flex aspect-[2/3] w-full items-center justify-center bg-zinc-800 text-xs text-zinc-500;
+    }
+
+    .movie-list-card .movie-poster-placeholder {
+        @apply aspect-auto h-24 w-16 flex-shrink-0;
     }
 
     .movie-card-details {
         @apply p-4;
     }
 
+    .movie-list-card .movie-card-details {
+        @apply min-w-0 flex-1 p-0;
+    }
+
     .movie-card-title {
         @apply truncate text-sm font-semibold text-white;
     }
 
+    .movie-list-card .movie-card-title {
+        @apply whitespace-normal break-words;
+        overflow: visible;
+        text-overflow: clip;
+    }
+
     .movie-card-actions {
         @apply flex justify-end p-3 pt-0;
+    }
+
+    .movie-list-card .movie-card-actions {
+        @apply flex-shrink-0 p-0;
     }
 
     .movie-favorite {
@@ -241,5 +279,82 @@
 
     .trailer-empty {
         @apply text-zinc-400;
+    }
+}
+
+@layer components {
+    @media (max-width: 639px) {
+        .page-content-container,
+        .browse-main {
+            @apply px-4;
+        }
+
+        .browse-main {
+            @apply py-6;
+        }
+
+        .page-vertical-padding {
+            @apply py-6;
+        }
+
+        .browse-navigation-inner {
+            @apply h-auto flex-wrap gap-x-4 gap-y-3 px-4 py-3;
+        }
+
+        .browse-navigation-group,
+        .browse-navigation-guest-links {
+            @apply flex-wrap gap-x-4 gap-y-2 space-x-0;
+        }
+
+        .browse-navigation-actions {
+            @apply space-x-3;
+        }
+
+        .browse-title,
+        .library-title {
+            @apply text-2xl;
+        }
+
+        .movie-grid {
+            @apply grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3;
+        }
+
+        .movie-list-card {
+            @apply gap-3 p-2;
+        }
+
+        .movie-list-card .movie-poster,
+        .movie-list-card .movie-poster-placeholder {
+            @apply h-20 w-14;
+        }
+
+        .library-empty {
+            @apply p-4;
+        }
+
+        .movie-detail-layout {
+            @apply flex-col gap-6 p-4;
+        }
+
+        .movie-detail-poster-column,
+        .movie-detail-content {
+            @apply w-full;
+        }
+
+        .movie-detail-poster {
+            @apply mx-auto max-w-xs;
+        }
+
+        .movie-detail-heading {
+            @apply flex-wrap gap-2;
+        }
+
+        .movie-detail-title {
+            @apply text-2xl;
+        }
+
+        .movie-detail-meta {
+            @apply flex-wrap gap-2;
+        }
     }
 }

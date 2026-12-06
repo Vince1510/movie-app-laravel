@@ -25,7 +25,7 @@
                             class="border-b border-zinc-800 text-left text-xs font-semibold uppercase tracking-wider text-zinc-400">
                             <th class="py-3 px-4 w-16">Poster</th>
                             <th class="py-3 px-4 w-full">Titel</th>
-                            <th class="py-3 px-4 text-right whitespace-nowrap">Acties</th>
+                            <th class="admin-actions-cell py-3 px-4 text-right whitespace-nowrap">Acties</th>
                         </tr>
                     </thead>
 

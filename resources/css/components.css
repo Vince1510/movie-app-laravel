@@ -203,3 +203,32 @@
         @apply opacity-0 scale-95;
     }
 }
+
+@layer components {
+    @media (max-width: 639px) {
+        .guest-shell {
+            @apply justify-start px-4 py-8;
+        }
+
+        .guest-panel {
+            @apply mt-4 px-4 py-5;
+        }
+
+        .form-input-narrow {
+            @apply w-full;
+        }
+
+        .modal-overlay {
+            @apply px-4 py-4;
+        }
+
+        .auth-actions,
+        .auth-verify-actions {
+            @apply flex-wrap gap-3;
+        }
+
+        .button-spacing {
+            @apply ms-0 mt-3;
+        }
+    }
+}

@@ -19,7 +19,7 @@
     </td>
 
     {{-- Actieknoppen --}}
-    <td class="admin-cell text-right whitespace-nowrap">
+    <td class="admin-actions-cell admin-cell text-right whitespace-nowrap">
         <div class="inline-flex items-center gap-2">
 
             {{-- hx-post: Stuurt een POST-request naar AdminMovieController@toggleStatus(). --}}

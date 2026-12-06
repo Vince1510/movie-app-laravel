@@ -111,3 +111,35 @@
         @apply mt-1 block w-3/4;
     }
 }
+
+@layer components {
+    @media (max-width: 639px) {
+        .profile-page {
+            @apply py-6;
+        }
+
+        .profile-content {
+            @apply space-y-4 px-4;
+        }
+
+        .delete-account-password-input {
+            @apply w-full;
+        }
+
+        .profile-panel {
+            @apply p-4;
+        }
+
+        .delete-account-form {
+            @apply p-4;
+        }
+
+        .delete-account-actions {
+            @apply flex-wrap gap-3;
+        }
+
+        .profile-actions {
+            @apply flex-wrap gap-3;
+        }
+    }
+}

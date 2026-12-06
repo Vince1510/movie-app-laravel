@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     {{-- OWASP A01 / A05: CSRF Meta Tag --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">

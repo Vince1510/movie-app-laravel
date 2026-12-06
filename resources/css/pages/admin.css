@@ -199,3 +199,53 @@
         @apply bg-amber-600 hover:bg-amber-500;
     }
 }
+
+@layer components {
+    @media (max-width: 639px) {
+        .admin-container {
+            @apply p-4;
+        }
+
+        .admin-toolbar-actions,
+        .admin-search-wrapper {
+            @apply w-full;
+        }
+
+        .admin-primary-add-button {
+            @apply w-full;
+        }
+
+        .admin-table {
+            @apply min-w-[36rem];
+        }
+
+        .admin-actions-cell {
+            @apply sticky right-0 z-10 min-w-36 bg-zinc-900;
+            box-shadow: -8px 0 12px -10px rgb(0 0 0 / 0.8);
+        }
+
+        .admin-table-heading .admin-actions-cell {
+            @apply z-20 bg-zinc-800;
+        }
+
+        .admin-movie-row:hover .admin-actions-cell {
+            @apply bg-zinc-800/90;
+        }
+
+        .admin-empty-cell {
+            @apply p-4;
+        }
+
+        .admin-modal-card {
+            @apply p-4;
+        }
+
+        .admin-modal-title {
+            @apply pr-8 text-lg;
+        }
+
+        .tmdb-result {
+            @apply gap-2;
+        }
+    }
+}
