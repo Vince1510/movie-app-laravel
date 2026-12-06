@@ -6,9 +6,13 @@
 
         <p class="profile-description">
             {{ __('Ensure your account is using a long, random password to stay secure.') }}
+            @if ($user->isAdmin())
+                {{ __('Admin passwords cannot be changed or reset.') }}
+            @endif
         </p>
     </header>
 
+    @unless ($user->isAdmin())
     <form method="post" action="{{ route('password.update') }}" class="profile-form">
         @csrf
         @method('put')
@@ -44,4 +48,5 @@
             @endif
         </div>
     </form>
+    @endunless
 </section>

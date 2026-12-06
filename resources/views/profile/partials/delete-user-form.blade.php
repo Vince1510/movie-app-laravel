@@ -6,9 +6,13 @@
 
         <p class="profile-description">
             {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+            @if ($user->isAdmin())
+                {{ __('Admin accounts cannot be deleted.') }}
+            @endif
         </p>
     </header>
 
+    @unless ($user->isAdmin())
     <x-danger-button x-data=""
         x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')">{{ __('Delete Account') }}</x-danger-button>
 
@@ -45,4 +49,5 @@
             </div>
         </form>
     </x-modal>
+    @endunless
 </section>
