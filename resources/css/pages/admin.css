@@ -28,27 +28,27 @@
     }
 
     .admin-search-input {
-        @apply w-full sm:w-64 rounded-lg border border-zinc-700/60 bg-zinc-800/80 py-2 pl-9 pr-4 text-xs text-zinc-100 placeholder-zinc-500 shadow-inner backdrop-blur-sm transition focus:border-indigo-500 focus:bg-zinc-800 focus:outline-none focus:ring-1 focus:ring-indigo-500;
+        @apply w-full sm:w-64 border border-zinc-700/60 bg-zinc-800/80 py-2 pl-9 pr-4 text-xs text-zinc-100 placeholder-zinc-500 shadow-inner backdrop-blur-sm transition focus:border-indigo-500 focus:bg-zinc-800 focus:outline-none focus:ring-1 focus:ring-indigo-500;
     }
 
     .admin-primary-add-button {
-        @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-950/40 transition duration-150 hover:bg-indigo-500 active:scale-95;
+        @apply inline-flex items-center justify-center gap-1.5 bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-950/40 transition duration-150 hover:bg-indigo-500 active:scale-95;
     }
 
     .admin-add-button {
-        @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-xl font-medium text-white shadow-lg shadow-indigo-950/30 transition duration-200 hover:bg-indigo-500 active:scale-95;
+        @apply inline-flex h-10 w-10 items-center justify-center bg-indigo-600 text-xl font-medium text-white shadow-lg shadow-indigo-950/30 transition duration-200 hover:bg-indigo-500 active:scale-95;
     }
 
     .admin-menu-trigger {
-        @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-zinc-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50;
+        @apply inline-flex h-8 w-8 items-center justify-center text-zinc-400 transition hover:bg-zinc-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50;
     }
 
     .admin-dropdown-menu {
-        @apply absolute right-0 z-50 mt-1.5 w-48 origin-top-right rounded-lg border border-zinc-700/60 bg-zinc-800/95 shadow-2xl shadow-black/60 backdrop-blur-md focus:outline-none;
+        @apply absolute right-0 z-50 mt-1.5 w-48 origin-top-right border border-zinc-700/60 bg-zinc-800/95 shadow-2xl shadow-black/60 backdrop-blur-md focus:outline-none;
     }
 
     .admin-dropdown-menu-fixed {
-        @apply fixed z-[999] w-48 rounded-lg border border-zinc-700/70 bg-zinc-800/95 shadow-2xl shadow-black/80 backdrop-blur-md focus:outline-none;
+        @apply fixed z-[999] w-48 border border-zinc-700/70 bg-zinc-800/95 shadow-2xl shadow-black/80 backdrop-blur-md focus:outline-none;
     }
 
     .admin-dropdown-item {
@@ -60,11 +60,11 @@
     }
 
     .admin-table-wrap {
-        @apply overflow-x-auto rounded-xl;
+        @apply overflow-x-auto;
     }
 
     .admin-table {
-        @apply w-full rounded-xl border border-zinc-800 bg-zinc-900/70 text-left shadow-xl shadow-black/20;
+        @apply w-full border border-zinc-800 bg-zinc-900/70 text-left shadow-xl shadow-black/20;
     }
 
     .admin-table-heading {
@@ -88,11 +88,11 @@
     }
 
     .admin-poster {
-        @apply h-14 w-10 rounded-md object-cover shadow-sm;
+        @apply h-14 w-10 object-cover shadow-sm;
     }
 
     .admin-poster-placeholder {
-        @apply flex h-14 w-10 items-center justify-center rounded-md bg-zinc-800 text-xs text-zinc-500;
+        @apply flex h-14 w-10 items-center justify-center bg-zinc-800 text-xs text-zinc-500;
     }
 
     .admin-movie-title {
@@ -104,7 +104,7 @@
     }
 
     .admin-action {
-        @apply cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition;
+        @apply cursor-pointer px-2 py-1 text-xs font-semibold transition;
     }
 
     .admin-action--edit {
@@ -164,7 +164,7 @@
     }
 
     .tmdb-result {
-        @apply flex items-center justify-between rounded-lg border border-zinc-700/40 bg-zinc-800/50 p-2 transition hover:bg-zinc-800;
+        @apply flex items-center justify-between border border-zinc-700/40 bg-zinc-800/50 p-2 transition hover:bg-zinc-800;
     }
 
     .tmdb-result-content {
@@ -172,11 +172,11 @@
     }
 
     .tmdb-result-poster {
-        @apply h-12 w-8 flex-shrink-0 rounded object-cover shadow-sm;
+        @apply h-12 w-8 flex-shrink-0 object-cover shadow-sm;
     }
 
     .tmdb-result-poster-placeholder {
-        @apply flex h-12 w-8 flex-shrink-0 items-center justify-center rounded bg-zinc-700 text-[10px] text-zinc-400;
+        @apply flex h-12 w-8 flex-shrink-0 items-center justify-center bg-zinc-700 text-[10px] text-zinc-400;
     }
 
     .tmdb-result-title-wrap {
@@ -188,7 +188,7 @@
     }
 
     .tmdb-result-button {
-        @apply flex-shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold text-white transition;
+        @apply flex-shrink-0 cursor-pointer px-3 py-1.5 text-xs font-semibold text-white transition;
     }
 
     .tmdb-result-button--add {

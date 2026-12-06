@@ -28,7 +28,7 @@
             <body> tag. --}}
                 <button type="button" hx-post="{{ route('admin.movies.toggle-status', $movie) }}"
                     hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
-                    class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                    class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
                     {{ $movie->is_active ? '✅' : '❌' }}
                 </button>
 
@@ -37,7 +37,7 @@
                     {{-- hx-swap="innerHTML": Laad de content in de container zonder pagina-reload --}}
                     <button type="button" hx-get="{{ route('admin.movies.edit', $movie) }}" hx-target="#modal-container"
                         hx-swap="innerHTML" title="Bewerken"
-                        class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                        class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
                         ✏️
                     </button>
 
@@ -49,7 +49,7 @@
                     <button type="button" hx-delete="{{ route('admin.movies.destroy', $movie) }}"
                         hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
                         hx-confirm="Weet je zeker dat je '{{ $movie->title }}' wilt verwijderen?" title="Verwijderen"
-                        class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                        class="p-2 bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
                         🗑️
                     </button>
 

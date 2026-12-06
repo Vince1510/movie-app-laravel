@@ -64,7 +64,7 @@
     }
 
     .browse-search-input {
-        @apply w-full rounded-xl border border-zinc-700/80 bg-zinc-900/90 py-3 pl-11 pr-4 text-sm text-white placeholder-zinc-500 shadow-lg shadow-black/20 backdrop-blur-md transition focus:border-indigo-500 focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40;
+        @apply w-full border border-zinc-700/80 bg-zinc-900/90 py-3 pl-11 pr-4 text-sm text-white placeholder-zinc-500 shadow-lg shadow-black/20 backdrop-blur-md transition focus:border-indigo-500 focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40;
     }
 
     .browse-search-button {
