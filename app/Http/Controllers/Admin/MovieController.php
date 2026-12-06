@@ -36,7 +36,6 @@ class MovieController extends Controller
 
     public function store(StoreMovieRequest $request, TmdbService $tmdbService): View|Response
     {
-        // OWASP Mass Assignment: uitsluitend $request->validated() data wordt doorgegeven aan Eloquent
         $attributes = $this->movieAttributes($request, $tmdbService);
         $movie = Movie::updateOrCreate(['tmdb_id' => $attributes['tmdb_id']], $attributes);
 
@@ -45,6 +44,9 @@ class MovieController extends Controller
 
     public function edit(Movie $movie): View
     {
+        // OWASP A01: Broken Access Control -> Garandeert dat alleen ingelogde admins de edit-modal kunnen opvragen
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Toegang geweigerd');
+
         return view('admin.partials.edit-modal', compact('movie'));
     }
 
@@ -53,14 +55,19 @@ class MovieController extends Controller
         Movie $movie,
         TmdbService $tmdbService,
     ): View|Response {
+        // OWASP A01: Broken Access Control -> Voorkomt dat niet-admins via cURL/Postman requests sturen
+        abort_unless($request->user()?->isAdmin(), 403, 'Toegang geweigerd');
+
         $movie->update($this->movieAttributes($request, $tmdbService));
 
         return $this->respondWithRow($movie);
     }
 
-    // Status Toggle: aparte POST action; muteert is_active server-side en returnt partial movie-row voor HTMX
     public function toggleStatus(Movie $movie): View|Response
     {
+        // OWASP A01: Broken Access Control -> Controleert beheerdersrechten bij status-switch
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Toegang geweigerd');
+
         $movie->is_active = !$movie->is_active;
         $movie->save();
 
@@ -69,6 +76,9 @@ class MovieController extends Controller
 
     public function destroy(Movie $movie): Response
     {
+        // OWASP A01: Broken Access Control -> Afgeschermde verwijder-actie
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Toegang geweigerd');
+
         $movie->delete();
 
         return $this->respondWithRow();

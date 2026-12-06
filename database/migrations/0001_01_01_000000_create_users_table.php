@@ -13,7 +13,7 @@ return new class extends Migration {
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            // Rollen & Rechten: onderscheid tussen admin en reguliere gebruiker
+            
             $table->boolean('is_admin')->default(false);
             $table->rememberToken();
             $table->timestamps();
@@ -35,9 +35,7 @@ return new class extends Migration {
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    
     public function down(): void
     {
         Schema::dropIfExists('users');

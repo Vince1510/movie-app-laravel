@@ -9,13 +9,13 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
 
+    {{-- HTMX Bibliotheek voor asynchrone updates --}}
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 </head>
 
 <body class="browse-body">
     <noscript>
-        <p role="alert">JavaScript is vereist voor interactieve acties op deze pagina. Schakel JavaScript in en laad de
-            pagina opnieuw.</p>
+        <p role="alert">JavaScript is vereist voor interactieve acties op deze pagina. Schakel JavaScript in en laad de pagina opnieuw.</p>
     </noscript>
 
     <nav class="browse-navigation">
@@ -29,7 +29,8 @@
                     Mijn Lijst
                 </a>
 
-                {{-- Rollen & Rechten: admin dashboard link strikt afgeschermd op beheerrol --}}
+                {{-- OWASP A01: Role-Based Access Control in de UI --}}
+                {{-- Schermt het Admin Scherm af op basis van de is_admin boolean van de ingelogde gebruiker --}}
                 @auth
                     @if(auth()->user()->is_admin)
                         <a href="{{ route('admin.movies.index') }}" class="browse-navigation-link">
@@ -39,7 +40,6 @@
                 @endauth
             </div>
 
-            <!-- Gebruikersmenu (Profiel / Inloggen) -->
             <div class="browse-navigation-actions">
                 @auth
                     <a href="{{ route('profile.edit') }}" class="browse-navigation-link">
@@ -62,33 +62,48 @@
     </nav>
 
     <main class="browse-main">
+
         @fragment('browse-content')
             <div id="browse-content">
                 <div class="browse-intro">
                     <h1 class="browse-title">Films Ontdekken</h1>
 
-                    {{-- Zoeken & Filteren: HTMX debounce (250ms) gecombineerd met gekozen genre via hx-include --}}
+                    {{-- hx-get: Stuurt de zoekopdracht asynchroon naar BrowseController@index(). --}}
+                    {{-- hx-target="#movie-grid-container": Vervangt uitsluitend de grid met films. --}}
+                    {{-- hx-include="closest form": Neemt de actieve genre-parameter mee als hidden input. --}}
                     <form action="{{ route('home') }}" method="GET" class="browse-search" onsubmit="return false;">
+                        <!-- fallback op normale POST requests als HTMX niet werkt -->
                         @csrf
 
                         @if($selectedGenre)
                             <input type="hidden" name="genre" value="{{ $selectedGenre }}">
                         @endif
                         <div class="browse-search-wrapper">
-                            <input id="movie-search" type="search" name="search" value="{{ $search }}"
-                                placeholder="Typ om direct te zoeken naar films..." autocomplete="off"
-                                hx-get="{{ route('home') }}" hx-trigger="input changed delay:250ms, search"
-                                hx-target="#movie-grid-container" hx-swap="innerHTML" @if($selectedGenre)
-                                hx-include="closest form" @endif class="browse-search-input">
+                            <input id="movie-search" 
+                                type="search" 
+                                name="search" 
+                                value="{{ $search }}"
+                                placeholder="Typ om direct te zoeken naar films..." 
+                                autocomplete="off"
+                                hx-get="{{ route('home') }}" 
+                                hx-trigger="input changed delay:250ms, search"
+                                hx-target="#movie-grid-container" 
+                                hx-swap="innerHTML" 
+                                @if($selectedGenre) hx-include="closest form" @endif 
+                                class="browse-search-input">
                         </div>
                     </form>
 
-                    {{-- Zoeken & Filteren: genre-filter stuurt actieve zoekterm mee via hx-include voor gecombineerde
-                    filtering --}}
+                    {{-- hx-get: Stuurt het gekozen genre mee als query parameter naar BrowseController@index(). --}}
+                    {{-- hx-push-url="true": Past de browser URL aan zonder pagina herlaad (History API). --}}
                     <div class="browse-genres">
-                        <button type="button" hx-get="{{ route('home') }}"
-                            hx-include="#movie-search:not(:placeholder-shown)" hx-target="#browse-content"
-                            hx-swap="outerHTML" hx-push-url="true" @class([
+                        <button type="button" 
+                            hx-get="{{ route('home') }}"
+                            hx-include="#movie-search:not(:placeholder-shown)" 
+                            hx-target="#browse-content"
+                            hx-swap="outerHTML" 
+                            hx-push-url="true" 
+                            @class([
                                 'browse-genre',
                                 'browse-genre--active' => empty($selectedGenre),
                                 'browse-genre--inactive' => !empty($selectedGenre),
@@ -97,9 +112,13 @@
                         </button>
 
                         @foreach($genres as $genre)
-                            <button type="button" hx-get="{{ route('home', ['genre' => $genre]) }}"
-                                hx-include="#movie-search:not(:placeholder-shown)" hx-target="#browse-content"
-                                hx-swap="outerHTML" hx-push-url="true" @class([
+                            <button type="button" 
+                                hx-get="{{ route('home', ['genre' => $genre]) }}"
+                                hx-include="#movie-search:not(:placeholder-shown)" 
+                                hx-target="#browse-content"
+                                hx-swap="outerHTML" 
+                                hx-push-url="true" 
+                                @class([
                                     'browse-genre',
                                     'browse-genre--active' => $selectedGenre === $genre,
                                     'browse-genre--inactive' => $selectedGenre !== $genre,
@@ -110,7 +129,8 @@
                     </div>
                 </div>
 
-                <!-- Film Overzicht Grid Container -->
+                {{-- LARAVEL BLADE FRAGMENT: 'movie-grid' --}}
+                {{-- de filmresultaten --}}
                 <div id="movie-grid-container">
                     @fragment('movie-grid')
                         <h2 class="browse-section-title">
@@ -139,7 +159,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- Hartje voor favorieten onderaan het kaartje -->
+                                    {{-- Acties: Dynamische Favorietenknop partial --}}
                                     <div class="movie-card-actions">
                                         @auth
                                             @include('movies.partials.favorite-button', [

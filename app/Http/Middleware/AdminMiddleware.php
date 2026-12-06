@@ -9,11 +9,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
+    /**
+     * OWASP A01: Role-Based Access Control (RBAC)
+     * Schermt admin-functionaliteiten en routes strikt af voor alleen admins.
+     */
     public function handle(Request $request, Closure $next): Response
     {
-        // OWASP Broken Access Control: blokkeert niet-admins server-side met HTTP 403
         if (!Auth::check() || !Auth::user()->is_admin) {
-            abort(403);
+            abort(403, 'Toegang geweigerd: Geen admin-rechten.');
         }
 
         return $next($request);

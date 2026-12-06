@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('movie_id')->constrained()->cascadeOnDelete();
-            // Database constraint: voorkomt duplicaten van favorieten op databaseniveau
+            
             $table->unique(['user_id', 'movie_id']);
             $table->timestamps();
         });

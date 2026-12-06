@@ -2,7 +2,7 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
+        
         <div>
             <x-input-label for="name" :value="__('Name')" />
             <x-text-input id="name" class="form-input-block" type="text" name="name" :value="old('name')" required
@@ -10,7 +10,7 @@
             <x-input-error :messages="$errors->get('name')" class="input-error-spacing" />
         </div>
 
-        <!-- Email Address -->
+        
         <div class="auth-field-spacing">
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" class="form-input-block" type="email" name="email" :value="old('email')" required
@@ -18,7 +18,7 @@
             <x-input-error :messages="$errors->get('email')" class="input-error-spacing" />
         </div>
 
-        <!-- Password -->
+        
         <div class="auth-field-spacing">
             <x-input-label for="password" :value="__('Password')" />
 
@@ -28,7 +28,7 @@
             <x-input-error :messages="$errors->get('password')" class="input-error-spacing" />
         </div>
 
-        <!-- Confirm Password -->
+        
         <div class="auth-field-spacing">
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
 

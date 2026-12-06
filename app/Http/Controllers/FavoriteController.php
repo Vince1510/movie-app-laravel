@@ -12,7 +12,7 @@ class FavoriteController extends Controller
 {
     public function index(Request $request): View
     {
-        // Rechten/Auth: scoped op de ingelogde gebruiker; voorkomt dat data van andere gebruikers kan worden opgevraagd
+        
         $movies = $request->user()
             ->favoriteMovies()
             ->where('is_active', true)
@@ -28,7 +28,7 @@ class FavoriteController extends Controller
 
         $user = auth()->user();
 
-        // Diepere validatie (Onderdeel 2): ontgrendelt trailers pas bij >= 4 favorieten via een losse Eloquent query (zonder extra DB-kolom)
+        
         $showTrailer = false;
         $trailerKey = null;
 
@@ -46,7 +46,7 @@ class FavoriteController extends Controller
     {
         abort_unless($movie->is_active, 404);
 
-        // Rechten: favorieten koppelen via many-to-many pivot (movie_user) uitsluitend voor de geauthenticeerde gebruiker
+        
         $result = $request->user()->favoriteMovies()->toggle($movie->id);
 
         if ($request->header('HX-Target') === "favorite-card-{$movie->id}") {

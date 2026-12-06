@@ -2,17 +2,17 @@
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 
-        <!-- Password Reset Token -->
+        
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
-        <!-- Email Address -->
+        
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" class="form-input-block" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="input-error-spacing" />
         </div>
 
-        <!-- Password -->
+        
         <div class="auth-field-spacing">
             <x-input-label for="password" :value="__('Password')" />
             <x-text-input id="password" class="form-input-block" type="password" name="password" required
@@ -20,7 +20,7 @@
             <x-input-error :messages="$errors->get('password')" class="input-error-spacing" />
         </div>
 
-        <!-- Confirm Password -->
+        
         <div class="auth-field-spacing">
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
 

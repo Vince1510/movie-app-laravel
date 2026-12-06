@@ -4,7 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
 
-// OTAP: externe endpoints en secrets centraal beheerd via config/services.php en .env
+
 class TmdbService
 {
     public function search(string $query): array

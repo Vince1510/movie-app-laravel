@@ -20,7 +20,7 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        // OWASP Session Fixation: sessie regenereren bij privilege escalation/login
+        
         $request->session()->regenerate();
 
         return redirect()->intended(route('profile.edit', absolute: false));
@@ -30,7 +30,7 @@ class AuthenticatedSessionController extends Controller
     {
         Auth::guard('web')->logout();
 
-        // OWASP Session Hijacking: sessie invalideren en CSRF-token regenereren bij uitloggen
+        
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

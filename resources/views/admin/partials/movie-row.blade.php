@@ -1,5 +1,7 @@
+<!-- Uniek id per $movie -->
 <tr id="movie-{{ $movie->id }}" class="admin-movie-row">
-    {{-- Poster --}}
+
+    {{-- Poster Kolom: Wel/Geen Poster van TMDB --}}
     <td class="admin-cell">
         @if($movie->poster_path)
             <img src="https://image.tmdb.org/t/p/w92{{ $movie->poster_path }}" alt="{{ $movie->title }}"
@@ -11,37 +13,46 @@
         @endif
     </td>
 
-    {{-- Titel & Genre --}}
+    {{-- Film Titel --}}
     <td class="admin-movie-title">
         <span class="block font-medium text-white truncate max-w-md">{{ $movie->title }}</span>
     </td>
 
-    {{-- Acties --}}
+    {{-- Actieknoppen --}}
     <td class="admin-cell text-right whitespace-nowrap">
         <div class="inline-flex items-center gap-2">
 
-            {{-- Status Toggle --}}
-            <button type="button" hx-post="{{ route('admin.movies.toggle-status', $movie) }}"
-                hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML" title="Status wijzigen"
-                class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
-                {{ $movie->is_active ? '✅' : '❌' }}
-            </button>
+            {{-- hx-post: Stuurt een POST-request naar AdminMovieController@toggleStatus(). --}}
+            {{-- Stuurt automatisch de X-CSRF-TOKEN mee vanuit de
 
-            {{-- Bewerken --}}
-            <button type="button" hx-get="{{ route('admin.movies.edit', $movie) }}" hx-target="#modal-container"
-                hx-swap="innerHTML" title="Bewerken"
-                class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
-                ✏️
-            </button>
+            <body> tag. --}}
+                <button type="button" hx-post="{{ route('admin.movies.toggle-status', $movie) }}"
+                    hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
+                    class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                    {{ $movie->is_active ? '✅' : '❌' }}
+                </button>
 
-            {{-- Verwijderen --}}
-            <button type="button" hx-delete="{{ route('admin.movies.destroy', $movie) }}"
-                hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
-                hx-confirm="Weet je zeker dat je '{{ $movie->title }}' wilt verwijderen?" title="Verwijderen"
-                class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
-                🗑️
-            </button>
+                {{-- hx-get: Haalt asynchroon het 'edit-modal.blade.php' op van de gekozen $movie --}}
+                {{-- hx-target: Plaatst de modal in de <div id="modal-container"> op de hoofdpagina. --}}
+                    {{-- hx-swap="innerHTML": Laad de content in de container zonder pagina-reload --}}
+                    <button type="button" hx-get="{{ route('admin.movies.edit', $movie) }}" hx-target="#modal-container"
+                        hx-swap="innerHTML" title="Bewerken"
+                        class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                        ✏️
+                    </button>
 
-        </div>
+                    {{-- HTMX Delete (DELETE Request) --}}
+                    {{-- hx-delete: Stuurt een HTTP DELETE-request naar AdminMovieController@destroy(). --}}
+                    {{-- hx-confirm: Ingebouwde HTMX JavaScript dialog --}}
+                    {{-- hx-swap="outerHTML": De server retourneert een lege respons (200 OK), waarna --}}
+                    {{-- HTMX de complete tr uit de DOM verwijdert. --}}
+                    <button type="button" hx-delete="{{ route('admin.movies.destroy', $movie) }}"
+                        hx-target="#movie-{{ $movie->id }}" hx-swap="outerHTML"
+                        hx-confirm="Weet je zeker dat je '{{ $movie->title }}' wilt verwijderen?" title="Verwijderen"
+                        class="p-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700 transition-colors">
+                        🗑️
+                    </button>
+
+                </div>
     </td>
 </tr>

@@ -20,7 +20,7 @@ class ProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        // Rechten/IDOR: muteert direct $request->user(); dieplinken naar andermans profiel via URL-parameters is onmogelijk
+        
         $request->user()->fill($request->validated());
 
         if ($request->user()->isDirty('email')) {
@@ -34,6 +34,8 @@ class ProfileController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
+        abort_if($request->user()->isAdmin(), 403);
+
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
@@ -44,7 +46,7 @@ class ProfileController extends Controller
 
         $user->delete();
 
-        // OWASP Session Fixation & Hijacking: sessie invalideren en CSRF-token vernieuwen bij accountvernietiging
+        
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

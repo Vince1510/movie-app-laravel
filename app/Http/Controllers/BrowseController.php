@@ -14,10 +14,11 @@ class BrowseController extends Controller
         $search = $filters['search'] ?? '';
         $selectedGenre = $filters['genre'] ?? null;
 
-        // Zoeken & Filteren gecombineerd: vrije tekst in meerdere kolommen (OR) + filter op genre (AND)
+
         $movies = Movie::query()
             ->where('is_active', true)
             ->when($selectedGenre, function ($query, $genre) {
+                // laravel eloquent voorkomt hier een SQL injectie
                 $query->where('genre', 'LIKE', "%{$genre}%");
             })
             ->when($search !== '', function ($query) use ($search) {
@@ -37,11 +38,12 @@ class BrowseController extends Controller
             ->sort()
             ->values();
 
+        // Kijken welk HTMX element het verzoek heeft getriggerd
         $fragment = $request->header('HX-Target') === 'movie-grid-container'
-            ? 'movie-grid'
-            : 'browse-content';
+            ? 'movie-grid'       // Alleen het blok met het film-raster
+            : 'browse-content';  // Het blok inclusief zoekbalk & genre-knoppen
 
-        // HTMX partial rendering: retourneert alleen het vereiste fragment bij live requests
+        // 2. Geef de view terug, maar 'knip' het fragment eruit als het een HTMX verzoek is
         return view('index', compact('movies', 'genres', 'selectedGenre', 'search'))
             ->fragmentIf($request->hasHeader('HX-Request'), $fragment);
     }

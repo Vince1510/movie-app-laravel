@@ -1,14 +1,17 @@
+<!-- detail page -->
 <x-app-layout>
     <div class="page-vertical-padding">
         <div class="page-content-container">
-            <!-- Terugknop -->
+
+            {{-- Terug-link naar het algemene overzicht --}}
             <a href="{{ route('home') }}" class="movie-back-link">
                 &larr; Terug naar overzicht
             </a>
 
             <div class="movie-detail-card">
                 <div class="movie-detail-layout">
-                    <!-- Poster -->
+
+                    {{-- Poster Kolom --}}
                     <div class="movie-detail-poster-column">
                         @if($movie->poster_path)
                             <img src="https://image.tmdb.org/t/p/w500{{ $movie->poster_path }}" alt="{{ $movie->title }}"
@@ -20,12 +23,10 @@
                         @endif
                     </div>
 
-                    <!-- Details -->
+                    {{-- Content Kolom --}}
                     <div class="movie-detail-content">
                         <div>
 
-
-                            <!-- Meta informatie -->
                             <div class="movie-detail-meta">
                                 @if($movie->genre)
                                     <span class="movie-genre-badge">
@@ -34,12 +35,12 @@
                                 @endif
                             </div>
 
-                            <!-- Beschrijving -->
                             <h2 class="movie-detail-section-title">Samenvatting</h2>
                             <p class="movie-overview">
                                 {{ $movie->overview ?? 'Geen beschrijving beschikbaar voor deze film.' }}
                             </p>
 
+                            {{-- Wordt getoond als $showTrailer true is vanuit FavouriteController@show(). --}}
                             @if($showTrailer)
                                 <div class="trailer-section">
                                     <h2 class="trailer-title">Trailer</h2>
